@@ -48,7 +48,6 @@ class CinemaDatabase {
 
   Future<void> _createDB(Database db, int version) async {
     await createTables(db, version);
-
     await db.insert('bookings', <String, Object?>{
       'booking_number': 1003,
       'summary': '2 x The Thing',
@@ -63,8 +62,8 @@ class CinemaDatabase {
     });
     await db.insert('bookings', <String, Object?>{
       'booking_number': 1001,
-      'summary': '2 x Inception',
-      'total': 13.50,
+      'summary': '3 x Inception',
+      'total': 19.50,
       'date': '20/10/2026 18:45',
     });
   }
