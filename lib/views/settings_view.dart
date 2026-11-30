@@ -5,7 +5,14 @@ import 'package:southsea_cinema/widgets/nav_drawer.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class SettingsView extends StatefulWidget {
-  const SettingsView({super.key});
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode>? onThemeModeChanged;
+
+  const SettingsView({
+    super.key,
+    this.themeMode = ThemeMode.dark,
+    this.onThemeModeChanged,
+  });
 
   @override
   State<SettingsView> createState() {
@@ -14,6 +21,7 @@ class SettingsView extends StatefulWidget {
 }
 
 class _SettingsViewState extends State<SettingsView> {
+  late bool _lightModeEnabled;
   late TextEditingController _nameController;
   late TextEditingController _addressController;
   late TextEditingController _emailController;
@@ -23,6 +31,7 @@ class _SettingsViewState extends State<SettingsView> {
   @override
   void initState() {
     super.initState();
+    _lightModeEnabled = widget.themeMode == ThemeMode.light;
     _nameController = TextEditingController();
     _addressController = TextEditingController();
     _emailController = TextEditingController();
@@ -71,6 +80,20 @@ class _SettingsViewState extends State<SettingsView> {
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
               ),
+            ),
+            SwitchListTile(
+              key: const Key('light-mode-switch'),
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Light mode'),
+              value: _lightModeEnabled,
+              onChanged: (bool lightMode) {
+                setState(() {
+                  _lightModeEnabled = lightMode;
+                });
+                widget.onThemeModeChanged?.call(
+                  lightMode ? ThemeMode.light : ThemeMode.dark,
+                );
+              },
             ),
             const SizedBox(height: 16),
             TextField(

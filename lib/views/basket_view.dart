@@ -52,7 +52,7 @@ class _BasketViewState extends State<BasketView> {
 
   Widget _buildBookingCard(Booking booking) {
     return Card(
-      color: cinemaSurface,
+      color: Theme.of(context).colorScheme.surface,
       margin: const EdgeInsets.symmetric(vertical: 8.0),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -74,7 +74,10 @@ class _BasketViewState extends State<BasketView> {
             const SizedBox(height: 4),
             Text(
               booking.date,
-              style: const TextStyle(fontSize: 12, color: cinemaFontMuted),
+              style: TextStyle(
+                fontSize: 12,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
         ),
@@ -134,12 +137,15 @@ class _BasketViewState extends State<BasketView> {
   }
 
   Widget _buildEmptyState() {
-    return const Center(
+    return Center(
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 32.0),
+        padding: const EdgeInsets.symmetric(vertical: 32.0),
         child: Text(
           'Your basket is empty',
-          style: TextStyle(fontSize: 16, color: Colors.grey),
+          style: TextStyle(
+            fontSize: 16,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
         ),
       ),
     );
@@ -181,7 +187,7 @@ class _BasketViewState extends State<BasketView> {
     if (emphasise) {
       style = const TextStyle(fontWeight: FontWeight.bold, fontSize: 16);
     } else {
-      style = const TextStyle(color: cinemaFontWhite);
+      style = TextStyle(color: Theme.of(context).colorScheme.onSurface);
     }
 
     return Padding(
@@ -288,12 +294,15 @@ class _BasketViewState extends State<BasketView> {
     } else if (_errorMessage.isNotEmpty) {
       pastBookings = Center(child: Text(_errorMessage));
     } else if (_bookings.isEmpty) {
-      pastBookings = const Center(
+      pastBookings = Center(
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 32.0),
+          padding: const EdgeInsets.symmetric(vertical: 32.0),
           child: Text(
             'No bookings yet',
-            style: TextStyle(fontSize: 16, color: Colors.grey),
+            style: TextStyle(
+              fontSize: 16,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
         ),
       );

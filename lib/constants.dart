@@ -8,21 +8,19 @@ const Color cinemaBrandDark = Color(0xFF3FB5D9);
 
 const Color cinemaBackground = Color(0xFF1B1E28);
 const Color cinemaFontWhite = Color(0xFFFFFFFF);
-const Color cinemaFontMuted = Color(0xFF939494);
 const Color cinemaSurface = Color(0xFF242936);
+const Color cinemaLightBackground = Color(0xFFF4F6F8);
+const Color cinemaLightSurface = Color(0xFFFFFFFF);
 
 const TextStyle cinemaHeaderStyle = TextStyle(
-  color: cinemaFontWhite,
   fontSize: 18,
   fontWeight: FontWeight.bold,
 );
 
 const TextStyle cinemaBodyStyle = TextStyle(
-  color: cinemaFontWhite,
   fontSize: 14,
 );
 
 const TextStyle age = TextStyle(
-  color: cinemaFontMuted,
   fontSize: 16,
 );

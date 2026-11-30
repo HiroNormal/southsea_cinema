@@ -10,7 +10,7 @@ void main() {
 
     expect(find.text('Customer Profile'), findsOneWidget);
     expect(find.byType(TextField), findsNWidgets(3));
-    expect(find.byType(Switch), findsOneWidget);
+    expect(find.byType(Switch), findsNWidgets(2));
     expect(find.text('Save Settings'), findsOneWidget);
   });
 
@@ -27,7 +27,7 @@ void main() {
     await tester.enterText(addressField, '10 Elm Road, Portsmouth');
     await tester.enterText(emailField, 'alex@example.com');
 
-    final Finder switchFinder = find.byType(Switch);
+    final Finder switchFinder = find.byType(Switch).last;
     expect(tester.widget<Switch>(switchFinder).value, isFalse);
     await tester.tap(switchFinder);
     await tester.pump();

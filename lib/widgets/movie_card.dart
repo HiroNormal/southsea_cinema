@@ -12,7 +12,7 @@ class MovieCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8.0),
-      color: cinemaSurface,
+      color: Theme.of(context).colorScheme.surface,
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -68,10 +68,10 @@ class MovieCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'BOOK TICKETS',
                         style: TextStyle(
-                          color: cinemaFontWhite,
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
                         ),
@@ -79,8 +79,8 @@ class MovieCard extends StatelessWidget {
                       const SizedBox(height: 6),
                       Text(
                         '${movie.date} - ${movie.runtime}',
-                        style: const TextStyle(
-                          color: cinemaFontWhite,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontSize: 12,
                         ),
                       ),

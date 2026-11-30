@@ -81,7 +81,7 @@ class _MovieListingState extends State<MovieListing> {
 
   Widget _buildDetails(Movies movie) {
     return Container(
-      color: cinemaSurface,
+      color: Theme.of(context).colorScheme.surface,
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -131,10 +131,10 @@ class _MovieListingState extends State<MovieListing> {
               style: cinemaBodyStyle,
             ),
             const SizedBox(height: 24),
-            const Text(
+            Text(
               'Tickets',
               style: TextStyle(
-                color: cinemaFontWhite,
+                color: Theme.of(context).colorScheme.onSurface,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
@@ -146,14 +146,17 @@ class _MovieListingState extends State<MovieListing> {
                   width: 100,
                   height: 34,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
-                  color: cinemaFontWhite,
+                  color: Theme.of(context).colorScheme.surface,
                   child: DropdownButtonHideUnderline(
                     child: DropdownButton<int>(
                       value: _ticketQuantity,
                       isExpanded: true,
-                      style: const TextStyle(color: Colors.black, fontSize: 16),
-                      dropdownColor: cinemaFontWhite,
-                      iconEnabledColor: Colors.black,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurface,
+                        fontSize: 16,
+                      ),
+                      dropdownColor: Theme.of(context).colorScheme.surface,
+                      iconEnabledColor: Theme.of(context).colorScheme.onSurface,
                       onChanged: (int? value) {
                         if (value != null) {
                           setState(() {
@@ -174,8 +177,8 @@ class _MovieListingState extends State<MovieListing> {
                 const SizedBox(width: 16),
                 Text(
                   'Adult (${movie.formattedPrice})',
-                  style: const TextStyle(
-                    color: cinemaFontWhite,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface,
                     fontSize: 15,
                   ),
                 ),
@@ -193,8 +196,8 @@ class _MovieListingState extends State<MovieListing> {
             if (_bookingFeedback != null)
               Text(
                 _bookingFeedback!,
-                style: const TextStyle(
-                  color: cinemaFontWhite,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurface,
                   fontSize: 15,
                 ),
               ),
